@@ -1,0 +1,186 @@
+{
+  "info": {
+    "name": "Finance Dashboard API",
+    "description": "Happy-path requests for Zovryan finance backend. Set collection variables: baseUrl (default http://localhost:3000/api/v1). Run **Auth → Login admin**; test script saves accessToken.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "recordId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [{ "key": "token", "value": "{{accessToken}}", "type": "string" }]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register (optional)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"postman-demo@example.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.accessToken) pm.collectionVariables.set('accessToken', j.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login analyst",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.accessToken) pm.collectionVariables.set('accessToken', j.accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"analyst@example.com\",\n  \"password\": \"Analyst123!\"\n}"
+            },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET health",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users (admin)",
+      "item": [
+        {
+          "name": "List users",
+          "request": { "method": "GET", "url": "{{baseUrl}}/users" }
+        }
+      ]
+    },
+    {
+      "name": "Records",
+      "item": [
+        {
+          "name": "List records (sort createdAt asc)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/records?sortBy=createdAt&sortOrder=asc&limit=10"
+          }
+        },
+        {
+          "name": "Create record",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const j = pm.response.json();",
+                  "if (j.id) pm.collectionVariables.set('recordId', j.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 99.99,\n  \"type\": \"INCOME\",\n  \"category\": \"Postman\",\n  \"date\": \"2026-04-01T00:00:00.000Z\",\n  \"notes\": \"from collection\"\n}"
+            },
+            "url": "{{baseUrl}}/records"
+          }
+        },
+        {
+          "name": "Get record by id",
+          "request": { "method": "GET", "url": "{{baseUrl}}/records/{{recordId}}" }
+        },
+        {
+          "name": "Patch record",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"notes\": \"patched\"\n}" },
+            "url": "{{baseUrl}}/records/{{recordId}}"
+          }
+        },
+        {
+          "name": "Soft delete record",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/records/{{recordId}}" }
+        },
+        {
+          "name": "Restore record",
+          "request": { "method": "POST", "url": "{{baseUrl}}/records/{{recordId}}/restore" }
+        },
+        {
+          "name": "Permanent delete (purge)",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/records/{{recordId}}/permanent" }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "Summary",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/summary" }
+        },
+        {
+          "name": "Trends monthly",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/trends?granularity=monthly" }
+        },
+        {
+          "name": "Recent",
+          "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/recent?limit=5" }
+        }
+      ]
+    }
+  ]
+}
