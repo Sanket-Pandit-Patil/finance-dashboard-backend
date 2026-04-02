@@ -1,10 +1,13 @@
 import { Router } from "express";
+import { authLimiter, globalLimiter } from "../middleware/rateLimiter";
 import { authRouter } from "./auth.routes";
 
 export const apiRouter = Router();
+
+apiRouter.use(globalLimiter);
 
 apiRouter.get("/health", (_req, res) => {
   res.json({ status: "ok" });
 });
 
-apiRouter.use("/auth", authRouter);
+apiRouter.use("/auth", authLimiter, authRouter);
