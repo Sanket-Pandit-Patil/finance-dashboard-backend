@@ -4,6 +4,7 @@ import { prisma } from "./lib/prisma";
 
 const server = app.listen(env.PORT, () => {
   console.log(`Server listening on http://localhost:${env.PORT}`);
+  console.log(`Swagger UI: http://localhost:${env.PORT}/api-docs`);
   console.log(`API base: http://localhost:${env.PORT}/api/v1`);
 });
 
