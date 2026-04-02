@@ -107,6 +107,30 @@ export const openApiDocument = {
     },
   },
   paths: {
+    "/": {
+      get: {
+        tags: ["Health"],
+        summary: "API root — service info and entrypoint links",
+        responses: {
+          "200": {
+            description: "JSON with version and main paths",
+            content: {
+              "application/json": {
+                schema: {
+                  type: "object",
+                  properties: {
+                    name: { type: "string" },
+                    version: { type: "string" },
+                    message: { type: "string" },
+                    endpoints: { type: "object" },
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
+    },
     "/health": {
       get: {
         tags: ["Health"],

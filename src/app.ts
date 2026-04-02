@@ -23,6 +23,17 @@ app.use(
 );
 app.use(express.json({ limit: "1mb" }));
 
+app.get("/", (_req, res) => {
+  res.json({
+    name: "Finance Dashboard API",
+    version: "1.0.0",
+    message: "API is mounted under /api/v1. Use /api-docs for interactive documentation.",
+    api: "/api/v1",
+    docs: "/api-docs",
+    health: "/api/v1/health",
+  });
+});
+
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.use("/api/v1", apiRouter);
