@@ -4,6 +4,18 @@ Backend for a **finance dashboard**: users sign up and log in, **roles** control
 
 **Stack:** Node.js, Express, TypeScript, PostgreSQL (e.g. Neon), Prisma, JWT, bcrypt, Zod, Swagger UI + swagger-jsdoc, express-rate-limit.
 
+## 🧠 Why PostgreSQL?
+PostgreSQL was chosen due to its strong support for relational data, transactional integrity, and efficient aggregation queries required for financial analytics such as totals, trends, and category-based summaries.
+
+---
+## 🚀 Highlights
+
+- Role-based access control with ownership-level permissions
+- Financial analytics using aggregation and grouping
+- Soft delete with restore and permanent deletion
+- Clean layered architecture (Controller → Service → DB)
+- Fully documented APIs with Swagger
+
 ---
 
 ## What is this project? (simple)
