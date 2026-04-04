@@ -1,4 +1,4 @@
-import "./config/env";
+import { env } from "./config/env";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -8,6 +8,10 @@ import { apiRouter } from "./routes";
 import { errorHandler } from "./middleware/errorHandler";
 
 export const app = express();
+
+if (env.NODE_ENV === "production") {
+  app.set("trust proxy", 1);
+}
 
 app.use(
   helmet({
