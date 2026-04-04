@@ -30,8 +30,24 @@ Access control ensures secure role-based operations
 ---
 
 ## 🏗️ Architecture Overview
-![Architecture Diagram](./assets/architecture.png)
 
+```mermaid
+graph TD
+    A[Client / Frontend] --> B[API Routes (Express)]
+
+    B --> C[Authentication Middleware (JWT)]
+    C --> D[Authorization Middleware (RBAC)]
+
+    D --> E[Validation Layer (Zod)]
+    E --> F[Service Layer (Business Logic)]
+
+    F --> G[Prisma ORM]
+    G --> H[(PostgreSQL - Neon)]
+
+    H --> G
+    G --> F
+    F --> B
+```
 ---
 ## 🧠 Design Decisions
 Default role is VIEWER to prevent privilege escalation
@@ -108,21 +124,24 @@ Unauthorized role access restricted
 - **Extras kept on purpose:** soft delete, pagination + filters on records, rate limiting, OpenAPI + Swagger UI, Neon-friendly PostgreSQL.
 
 ---
-📁 Project Structure :
+## 📁 Project Structure
+
+```
 finance-dashboard-backend/
 │
 ├── dist/                      # Compiled JavaScript output
 ├── docs/                      # API docs, Postman collection, curl examples
 ├── node_modules/              # Dependencies
+│
 ├── prisma/                    # Prisma ORM setup
 │   ├── schema.prisma          # Database schema
 │   └── seed.ts                # Seed script
 │
 ├── src/
-│   ├── config/                # Configuration files
+│   ├── config/                # Environment & configuration
 │   │   └── env.ts
 │
-│   ├── errors/                # Custom error handling
+│   ├── errors/                # Custom error classes
 │   │   └── AppError.ts
 │
 │   ├── lib/                   # External service configs
@@ -135,7 +154,7 @@ finance-dashboard-backend/
 │   │   ├── requireRoles.ts
 │   │   └── validate.ts
 │
-│   ├── routes/                # API routes
+│   ├── routes/                # API route definitions
 │   │   ├── auth.routes.ts
 │   │   ├── dashboard.routes.ts
 │   │   ├── records.routes.ts
@@ -150,17 +169,17 @@ finance-dashboard-backend/
 │
 │   ├── validators/            # Zod validation schemas
 │
-│   ├── utils/                 # Utility functions
+│   ├── utils/                 # Utility helpers
 │   │   ├── asyncHandler.ts
 │   │   └── jwt.ts
 │
-│   ├── types/                 # TypeScript types
+│   ├── types/                 # TypeScript type definitions
 │   │   └── express.d.ts
 │
-│   ├── app.ts                 # Express app setup
+│   ├── app.ts                 # Express app configuration
 │   ├── server.ts              # Server entry point
-│   ├── openapi.ts             # OpenAPI schema definition
-│   └── swaggerSpec.ts         # Swagger configuration
+│   ├── openapi.ts             # OpenAPI schema
+│   └── swaggerSpec.ts         # Swagger setup
 │
 ├── .env                       # Environment variables
 ├── .env.example               # Example env file
@@ -169,6 +188,7 @@ finance-dashboard-backend/
 ├── package-lock.json
 ├── tsconfig.json
 └── README.md
+```
 
 ---
 
