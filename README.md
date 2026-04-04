@@ -334,9 +334,17 @@ npm start
 
 ---
 
-## 🌐 Live Demo (Optional)
+## 🌐 Live demo (Render)
 
-Coming soon (can be deployed on Render/Railway)
+**Base URL:** [https://finance-dashboard-backend-dgzk.onrender.com](https://finance-dashboard-backend-dgzk.onrender.com)
+
+| Resource | URL |
+|----------|-----|
+| API root | `/api/v1` |
+| Health | `/api/v1/health` |
+| Swagger UI | `/api-docs` |
+
+**Note:** Free Render services may **sleep** when idle; the first request after sleep can take ~30–60s.
 
 ---
 ## License
