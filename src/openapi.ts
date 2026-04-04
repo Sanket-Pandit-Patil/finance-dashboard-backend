@@ -284,6 +284,35 @@ export const openApiDocument = {
         security: [{ bearerAuth: [] }],
         summary: "Update record (ADMIN: any; ANALYST: own records only)",
         parameters: [{ name: "id", in: "path", required: true, schema: { type: "string", format: "uuid" } }],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                description:
+                  "Send at least one field. Omitted fields stay unchanged. Use null for notes to clear.",
+                properties: {
+                  amount: { type: "number", exclusiveMinimum: 0 },
+                  type: { type: "string", enum: ["INCOME", "EXPENSE"] },
+                  category: { type: "string" },
+                  date: { type: "string", format: "date-time" },
+                  notes: { type: "string", nullable: true },
+                },
+              },
+              examples: {
+                notesOnly: {
+                  summary: "Update notes only",
+                  value: { notes: "Updated via Swagger" },
+                },
+                multiple: {
+                  summary: "Change amount and category",
+                  value: { amount: 150.5, category: "Utilities" },
+                },
+              },
+            },
+          },
+        },
         responses: {
           "200": { description: "Updated" },
           "403": { description: "VIEWER cannot update, or ANALYST updating another user's record" },
