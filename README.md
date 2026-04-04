@@ -1,8 +1,25 @@
 # Finance Dashboard API
 
+**Live (Render):** [https://finance-dashboard-backend-dgzk.onrender.com](https://finance-dashboard-backend-dgzk.onrender.com)
+
 Backend for a **finance dashboard**: users sign up and log in, **roles** control what they can do, **financial records** are stored and queried with filters, and **dashboard endpoints** return aggregated analytics (totals, categories, trends, recent activity).
 
 **Stack:** Node.js, Express, TypeScript, PostgreSQL (e.g. Neon), Prisma, JWT, bcrypt, Zod, Swagger UI + swagger-jsdoc, express-rate-limit.
+
+### Live API — full URLs (copy & open)
+
+| Resource | Full link |
+|----------|-----------|
+| **Service root** | [https://finance-dashboard-backend-dgzk.onrender.com/](https://finance-dashboard-backend-dgzk.onrender.com/) |
+| **API v1 root** | [https://finance-dashboard-backend-dgzk.onrender.com/api/v1](https://finance-dashboard-backend-dgzk.onrender.com/api/v1) |
+| **Health check** | [https://finance-dashboard-backend-dgzk.onrender.com/api/v1/health](https://finance-dashboard-backend-dgzk.onrender.com/api/v1/health) |
+| **Swagger UI** | [https://finance-dashboard-backend-dgzk.onrender.com/api-docs](https://finance-dashboard-backend-dgzk.onrender.com/api-docs) |
+
+Use **`https://finance-dashboard-backend-dgzk.onrender.com/api/v1`** as the base for REST calls (e.g. Postman collection variable `baseUrl`).
+
+Free tier may **sleep** when idle; first request after sleep can take ~30–60s.
+
+---
 
 ## 🧠 Why PostgreSQL?
 PostgreSQL was chosen due to its strong support for relational data, transactional integrity, and efficient aggregation queries required for financial analytics such as totals, trends, and category-based summaries.
@@ -331,20 +348,6 @@ npm start
 
 - **Helmet CSP** disabled globally so Swagger UI works easily in local/demo; for production, scope relaxed CSP to `/api-docs` only or serve docs separately.
 - **Org-wide** read access to records; tightening to per-user rows would be a schema + filter change on `listRecords` / dashboard `where` clauses.
-
----
-
-## 🌐 Live demo (Render)
-
-**Base URL:** [https://finance-dashboard-backend-dgzk.onrender.com](https://finance-dashboard-backend-dgzk.onrender.com)
-
-| Resource | URL |
-|----------|-----|
-| API root | `/api/v1` |
-| Health | `/api/v1/health` |
-| Swagger UI | `/api-docs` |
-
-**Note:** Free Render services may **sleep** when idle; the first request after sleep can take ~30–60s.
 
 ---
 ## License
