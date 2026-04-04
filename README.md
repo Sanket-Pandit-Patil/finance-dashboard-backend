@@ -25,6 +25,7 @@ Free tier may **sleep** when idle; first request after sleep can take ~30–60s.
 PostgreSQL was chosen due to its strong support for relational data, transactional integrity, and efficient aggregation queries required for financial analytics such as totals, trends, and category-based summaries.
 
 ---
+
 ## 🚀 Highlights
 
 - Role-based access control with ownership-level permissions
@@ -48,7 +49,7 @@ Access control ensures secure role-based operations
 
 ## 🏗️ Architecture Overview
 <p align="center">
-  <img src="./assets/architecture.png" style="max-height:250px; width:auto;"/>
+  <img src="./assets/architecture.png" width="320" alt="Architecture: Client → Express routes → JWT → RBAC → Zod → services → Prisma → PostgreSQL (Neon)" />
   <br/>
   <em>System Architecture Overview</em>
 </p>
@@ -79,6 +80,8 @@ In this repo:
 
 ---
 
+
+
 ## The four building blocks
 
 | Block | What it answers | Implementation |
@@ -89,6 +92,8 @@ In this repo:
 | **4. Access control** | Who may perform which action? | Middleware: authenticated user + role matrix below |
 
 ---
+
+
 
 ## Permission matrix (evaluator-friendly)
 
