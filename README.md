@@ -30,24 +30,8 @@ Access control ensures secure role-based operations
 ---
 
 ## 🏗️ Architecture Overview
+![Architecture Diagram](./assets/architecture.png)
 
-```mermaid
-graph TD
-    A[Client / Frontend] --> B[API Routes (Express)]
-
-    B --> C[Authentication Middleware (JWT)]
-    C --> D[Authorization Middleware (RBAC)]
-
-    D --> E[Validation Layer (Zod)]
-    E --> F[Service Layer (Business Logic)]
-
-    F --> G[Prisma ORM]
-    G --> H[(PostgreSQL - Neon)]
-
-    H --> G
-    G --> F
-    F --> B
-```
 ---
 ## 🧠 Design Decisions
 Default role is VIEWER to prevent privilege escalation
