@@ -30,7 +30,11 @@ Access control ensures secure role-based operations
 ---
 
 ## 🏗️ Architecture Overview
-![Architecture Diagram](./assets/architecture.png)
+<p align="center">
+  <img src="./assets/architecture.png" width="550"/>
+  <br/>
+  <em>High-level system architecture</em>
+</p>
 
 ---
 ## 🧠 Design Decisions
@@ -93,12 +97,12 @@ This is the **intended** behavior implemented in code.
 
 ---
 ⚠️ Edge Cases Handled
-Invalid JWT → 401 Unauthorized
-Inactive users blocked from API access
-Analyst updating others' records → 403 Forbidden
-Soft-deleted records excluded from queries
-Input validation using Zod
-Unauthorized role access restricted
+- **Invalid JWT → 401 Unauthorized
+- **Inactive users blocked from API access
+- **Analyst updating others' records → 403 Forbidden
+- **Soft-deleted records excluded from queries
+- **Input validation using Zod
+- **Unauthorized role access restricted
 
 ---
 ## Assumptions
