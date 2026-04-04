@@ -119,12 +119,12 @@ This is the **intended** behavior implemented in code.
 
 ---
 ⚠️ Edge Cases Handled
-- **Invalid JWT → 401 Unauthorized
-- **Inactive users blocked from API access
-- **Analyst updating others' records → 403 Forbidden
-- **Soft-deleted records excluded from queries
-- **Input validation using Zod
-- **Unauthorized role access restricted
+- Invalid JWT → 401 Unauthorized
+- Inactive users blocked from API access
+- Analyst updating others' records → 403 Forbidden
+- Soft-deleted records excluded from queries
+- Input validation using Zod
+- Unauthorized role access restricted
 
 ---
 ## Assumptions
