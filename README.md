@@ -18,18 +18,28 @@ PostgreSQL was chosen due to its strong support for relational data, transaction
 
 ---
 
-## What is this project? (simple)
+## 📌 Overview
 
-You are building a backend where:
+This backend simulates a real-world finance / expense management system:
 
-1. **Users** sign up / log in and have a **role**.
-2. **Financial records** capture income/expense, category, date, and notes.
-3. **Dashboard / analytics** answers “how much in, how much out, net, by category, over time?”
-4. **Access control** ensures a **Viewer** cannot do admin-only actions, etc.
-
-**Real-world analogy:** a small **accounting / expense** app or internal **finance SaaS**: viewers see reports, analysts can enter and adjust data, admins run the system.
+Users authenticate and have assigned roles
+Financial records track income/expenses
+Dashboard APIs provide insights (totals, trends, categories)
+Access control ensures secure role-based operations
 
 ---
+
+## 🏗️ Architecture Overview
+![Architecture Diagram](./assets/architecture.png)
+
+---
+## 🧠 Design Decisions
+Default role is VIEWER to prevent privilege escalation
+RBAC enforced at middleware level for centralized security
+Analysts can only update their own records
+Soft delete ensures auditability and recovery
+Aggregations handled at database level for performance efficiency
+Separation of concerns improves maintainability and scalability
 
 ## Key design principle
 
@@ -82,12 +92,83 @@ This is the **intended** behavior implemented in code.
 - **Inactive** users cannot log in; existing JWTs are rejected at request time.
 
 ---
+⚠️ Edge Cases Handled
+Invalid JWT → 401 Unauthorized
+Inactive users blocked from API access
+Analyst updating others' records → 403 Forbidden
+Soft-deleted records excluded from queries
+Input validation using Zod
+Unauthorized role access restricted
 
+---
 ## Assumptions
 
 - **Currency:** single implicit currency; amounts as `DECIMAL(14,2)`.
 - **Record visibility:** all authenticated roles see **all** non-deleted records and the same dashboard aggregates (org-wide view). *Record `userId` tracks who created the row.*
 - **Extras kept on purpose:** soft delete, pagination + filters on records, rate limiting, OpenAPI + Swagger UI, Neon-friendly PostgreSQL.
+
+---
+📁 Project Structure :
+finance-dashboard-backend/
+│
+├── dist/                      # Compiled JavaScript output
+├── docs/                      # API docs, Postman collection, curl examples
+├── node_modules/              # Dependencies
+├── prisma/                    # Prisma ORM setup
+│   ├── schema.prisma          # Database schema
+│   └── seed.ts                # Seed script
+│
+├── src/
+│   ├── config/                # Configuration files
+│   │   └── env.ts
+│
+│   ├── errors/                # Custom error handling
+│   │   └── AppError.ts
+│
+│   ├── lib/                   # External service configs
+│   │   └── prisma.ts
+│
+│   ├── middleware/            # Express middlewares
+│   │   ├── authenticate.ts
+│   │   ├── errorHandler.ts
+│   │   ├── rateLimiter.ts
+│   │   ├── requireRoles.ts
+│   │   └── validate.ts
+│
+│   ├── routes/                # API routes
+│   │   ├── auth.routes.ts
+│   │   ├── dashboard.routes.ts
+│   │   ├── records.routes.ts
+│   │   ├── users.routes.ts
+│   │   └── index.ts
+│
+│   ├── services/              # Business logic layer
+│   │   ├── auth.service.ts
+│   │   ├── dashboard.service.ts
+│   │   ├── record.service.ts
+│   │   └── user.service.ts
+│
+│   ├── validators/            # Zod validation schemas
+│
+│   ├── utils/                 # Utility functions
+│   │   ├── asyncHandler.ts
+│   │   └── jwt.ts
+│
+│   ├── types/                 # TypeScript types
+│   │   └── express.d.ts
+│
+│   ├── app.ts                 # Express app setup
+│   ├── server.ts              # Server entry point
+│   ├── openapi.ts             # OpenAPI schema definition
+│   └── swaggerSpec.ts         # Swagger configuration
+│
+├── .env                       # Environment variables
+├── .env.example               # Example env file
+├── .gitignore
+├── package.json
+├── package-lock.json
+├── tsconfig.json
+└── README.md
 
 ---
 
@@ -228,6 +309,15 @@ npm start
 - **Unclear naming** — resources are `records`, `users`, `dashboard`; roles match enums in Prisma.
 
 ---
+## 🚀 Future Improvements
+
+- Multi-tenant support (organization-level data isolation)
+- Role-based granular permissions (beyond fixed roles)
+- Caching layer (Redis) for dashboard performance
+- Unit & integration testing (Jest)
+- CI/CD pipeline setup
+
+---
 
 ## Tradeoffs
 
@@ -236,6 +326,11 @@ npm start
 
 ---
 
+## 🌐 Live Demo (Optional)
+
+Coming soon (can be deployed on Render/Railway)
+
+---
 ## License
 
 Assessment / portfolio use.
