@@ -31,9 +31,9 @@ Access control ensures secure role-based operations
 
 ## 🏗️ Architecture Overview
 <p align="center">
-  <img src="./assets/architecture.png" width="550"/>
+  <img src="./docs/architecture.png" style="max-height:350px; width:auto;"/>
   <br/>
-  <em>High-level system architecture</em>
+  <em>System Architecture Overview</em>
 </p>
 
 ---
